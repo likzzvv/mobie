@@ -21,3 +21,13 @@ caddy_config/
 # Системные файлы
 .DS_Store
 Thumbs.db
+
+# Временные файлы локальных проверок (логи сервера, ответы curl)
+srv*.txt
+ps*.txt
+curl_*.txt
+rt_*.txt
+rv*.txt
+*_out.txt
+*_err.txt
+*_pid.txt
