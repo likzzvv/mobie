@@ -1,4 +1,4 @@
-Mobie — кинематографичные анимации
+Mobie — каталог фильмов и сериалов
 
 Структура проекта:
 - index.html, catalog.html, movie.html, watchlist.html, contacts.html

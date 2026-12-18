@@ -1,15 +1,11 @@
 # Blueprint для деплоя Mobie на Render (https://render.com/docs/blueprint-spec).
 #
-# Зачем: FastAPI — это Python-процесс, статический хостинг его не запустит.
-# Render умеет собирать Docker-образ, поэтому используем уже готовый Dockerfile.
+# FastAPI работает как Python-процесс, поэтому статический хостинг не подходит:
+# Render собирает Docker-образ по готовому Dockerfile.
 #
-# Как развернуть:
-#   1. Запушьте проект в GitHub;
-#   2. Render → New → Blueprint → выберите репозиторий (Render найдёт render.yaml);
-#   3. Render сам соберёт образ, выдаст домен вида https://mobie-xxxx.onrender.com
-#      и бесплатный HTTPS-сертификат;
-#   4. После первого деплоя скопируйте URL и при желании впишите его в README
-#      (переменная MOBIE_PUBLIC_URL подставляется из Render автоматически).
+# Развёртывание: Render → New → Blueprint → выбрать репозиторий с этим файлом.
+# Render собирает образ, выдаёт домен *.onrender.com с HTTPS-сертификатом и
+# подставляет адрес сервиса в MOBIE_PUBLIC_URL автоматически.
 
 services:
   - type: web
