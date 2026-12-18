@@ -73,13 +73,8 @@ docker compose down
 База лежит в томе `mobie_data` (`/data/mobie.db`), поэтому данные сохраняются
 между перезапусками контейнера.
 
-Если хостинг не поддерживает Docker — можно развернуть на любом VPS с Python 3.12:
-`pip install -r requirements.txt`, затем `python run.py` (за `MOBIE_HOST=0.0.0.0`)
-и настроить HTTPS любым обратным прокси (Caddy/Nginx + certbot).
-
-Разработка без Docker: `pip install -r requirements.txt`, затем `python run.py`
-(`http://127.0.0.1:8000/`). База `mobie.db` создаётся при первом запуске, каталог
-наполняется 15 записями; страница `account.html` — вход и регистрация.
+На VPS без Docker приложение тоже запускается: `pip install -r requirements.txt`,
+далее `python run.py` с `MOBIE_HOST=0.0.0.0` и внешний обратный прокси для HTTPS.
 
 Публичный адрес: для своего домена задайте `MOBIE_DOMAIN` (A-запись → IP сервера) и
 `MOBIE_PUBLIC_URL`, для Render в репозитории есть `render.yaml` (Blueprint:
