@@ -1,0 +1,28 @@
+# Обратный прокси с автоматическим HTTPS для Mobie (ПР 4).
+#
+# Caddy сам получает бесплатный сертификат Let's Encrypt для домена
+# из переменной MOBIE_DOMAIN (см. docker-compose.yml и .env).
+# Локально (MOBIE_DOMAIN=localhost) используется внутренний сертификат.
+
+{$MOBIE_DOMAIN} {
+	encode zstd gzip
+
+	# Все запросы (страницы, статика и /api/*) проксируются на приложение.
+	reverse_proxy web:8000
+
+	# Заголовки безопасности.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	@api path /api/*
+	header @api Cache-Control "no-store"
+
+	log {
+		output stdout
+		format console
+	}
+}

@@ -1,0 +1,41 @@
+# Запуск приложения вместе с автоматическим HTTPS (ПР 4).
+#
+#   1) скопируйте .env.example в .env и задайте MOBIE_DOMAIN и MOBIE_APP_SECRET;
+#   2) docker compose up -d --build
+#
+# Приложение (FastAPI + SQLite) слушает только внутреннюю сеть,
+# наружу открыт Caddy на портах 80/443 — он сам получает бесплатный
+# сертификат Let's Encrypt и проксирует запросы к контейнеру web.
+
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - MOBIE_DB_PATH=/data/mobie.db
+    volumes:
+      - mobie_data:/data
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - MOBIE_DOMAIN=${MOBIE_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  mobie_data:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,210 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141416"><meta name="description" content="Mobie — каталог фильмов и сериалов">
+  <title>Каталог — Mobie</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body><header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Mobie — главная"><img class="brand-logo" src="img/logo.svg" alt="Логотип Mobie"><span>Mobie</span></a>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="watchlist.html">Посмотреть позже</a><a href="contacts.html">Контакты</a><a href="account.html" class="nav-account">Войти</a>
+    </nav>
+  </div>
+</header><main class="container"><section class="page-intro"><p class="eyebrow">КОЛЛЕКЦИЯ MOBIE</p><h1>Каталог фильмов <span>и сериалов</span></h1><p>Выбирай настроение, находи новую историю и сохраняй понравившееся.</p></section>
+<section class="catalog-shell">
+<aside class="filter-panel"><form id="filters-form"><div class="filter-title"><h2>Фильтры</h2><button id="reset-filters" class="reset-button" type="button">Сбросить</button></div>
+<label class="field-label" for="search-input">Поиск</label><input id="search-input" class="field" type="search" placeholder="Название фильма...">
+<fieldset class="genre-fieldset"><legend>Жанр</legend><div class="check-grid"><label class="check-row"><input type="checkbox" name="genre" value="Фантастика"> Фантастика</label><label class="check-row"><input type="checkbox" name="genre" value="Драма"> Драма</label><label class="check-row"><input type="checkbox" name="genre" value="Триллер"> Триллер</label><label class="check-row"><input type="checkbox" name="genre" value="Комедия"> Комедия</label><label class="check-row"><input type="checkbox" name="genre" value="Криминал"> Криминал</label><label class="check-row"><input type="checkbox" name="genre" value="Спорт"> Спорт</label><label class="check-row"><input type="checkbox" name="genre" value="Биография"> Биография</label><label class="check-row"><input type="checkbox" name="genre" value="Приключения"> Приключения</label><label class="check-row"><input type="checkbox" name="genre" value="Детектив"> Детектив</label><label class="check-row"><input type="checkbox" name="genre" value="Фэнтези"> Фэнтези</label></div></fieldset>
+<fieldset><legend>Тип</legend><label class="check-row"><input type="radio" name="type" value="all" checked> Всё</label><label class="check-row"><input type="radio" name="type" value="Фильм"> Фильмы</label><label class="check-row"><input type="radio" name="type" value="Сериал"> Сериалы</label></fieldset>
+<label class="field-label" for="sort-select">Сортировка</label><select class="field" id="sort-select"><option value="rating">По рейтингу (сначала высокие)</option><option value="rating-asc">По рейтингу (сначала низкие)</option><option value="year">Сначала новые</option><option value="year-asc">Сначала старые</option><option value="title">По названию (А–Я)</option><option value="title-desc">По названию (Я–А)</option></select>
+</form></aside><div class="catalog-results"><div class="results-top"><p id="results-count" class="muted">Все фильмы и сериалы</p><span class="results-tag">MOBIE COLLECTION</span></div><h2 class="visually-hidden" id="catalog-results-title">Результаты каталога</h2><div id="catalog-grid" class="movie-grid" aria-labelledby="catalog-results-title">
+<article class="movie-card" data-movie-id="dune2" data-title="Дюна: Часть вторая" data-genre="Фантастика, Приключения" data-year="2024" data-rating="8.5" data-type="Фильм">
+  <a class="poster-link" href="movie.html?id=dune2">
+    <img src="img/dune2.jpg" alt="Постер: Дюна: Часть вторая" loading="lazy">
+    <span class="poster-rating">★ 8.5</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Фантастика · 2024</p>
+    <h3><a href="movie.html?id=dune2">Дюна: Часть вторая</a></h3>
+    <p class="muted">Фильм · 2 ч 46 мин</p>
+    <button class="save-button" type="button" data-save="dune2" aria-label="Добавить «Дюна: Часть вторая» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="oppenheimer" data-title="Оппенгеймер" data-genre="Драма, Биография" data-year="2023" data-rating="8.3" data-type="Фильм">
+  <a class="poster-link" href="movie.html?id=oppenheimer">
+    <img src="img/oppenheimer.jpg" alt="Постер: Оппенгеймер" loading="lazy">
+    <span class="poster-rating">★ 8.3</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Драма · 2023</p>
+    <h3><a href="movie.html?id=oppenheimer">Оппенгеймер</a></h3>
+    <p class="muted">Фильм · 3 ч 00 мин</p>
+    <button class="save-button" type="button" data-save="oppenheimer" aria-label="Добавить «Оппенгеймер» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="barbie" data-title="Барби" data-genre="Комедия, Приключения, Фэнтези" data-year="2023" data-rating="6.8" data-type="Фильм">
+  <a class="poster-link" href="movie.html?id=barbie">
+    <img src="img/barbie.jpg" alt="Постер: Барби" loading="lazy">
+    <span class="poster-rating">★ 6.8</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Комедия · 2023</p>
+    <h3><a href="movie.html?id=barbie">Барби</a></h3>
+    <p class="muted">Фильм · 1 ч 54 мин</p>
+    <button class="save-button" type="button" data-save="barbie" aria-label="Добавить «Барби» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="eeaao" data-title="Всё везде и сразу" data-genre="Фантастика, Комедия, Приключения" data-year="2022" data-rating="7.8" data-type="Фильм">
+  <a class="poster-link" href="movie.html?id=eeaao">
+    <img src="img/eeaao.jpg" alt="Постер: Всё везде и сразу" loading="lazy">
+    <span class="poster-rating">★ 7.8</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Фантастика · 2022</p>
+    <h3><a href="movie.html?id=eeaao">Всё везде и сразу</a></h3>
+    <p class="muted">Фильм · 2 ч 19 мин</p>
+    <button class="save-button" type="button" data-save="eeaao" aria-label="Добавить «Всё везде и сразу» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="parasite" data-title="Паразиты" data-genre="Триллер, Драма, Детектив" data-year="2019" data-rating="8.5" data-type="Фильм">
+  <a class="poster-link" href="movie.html?id=parasite">
+    <img src="img/parasite.jpg" alt="Постер: Паразиты" loading="lazy">
+    <span class="poster-rating">★ 8.5</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Триллер · 2019</p>
+    <h3><a href="movie.html?id=parasite">Паразиты</a></h3>
+    <p class="muted">Фильм · 2 ч 12 мин</p>
+    <button class="save-button" type="button" data-save="parasite" aria-label="Добавить «Паразиты» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="interstellar" data-title="Интерстеллар" data-genre="Фантастика, Драма, Приключения" data-year="2014" data-rating="8.7" data-type="Фильм">
+  <a class="poster-link" href="movie.html?id=interstellar">
+    <img src="img/interstellar.jpg" alt="Постер: Интерстеллар" loading="lazy">
+    <span class="poster-rating">★ 8.7</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Фантастика · 2014</p>
+    <h3><a href="movie.html?id=interstellar">Интерстеллар</a></h3>
+    <p class="muted">Фильм · 2 ч 49 мин</p>
+    <button class="save-button" type="button" data-save="interstellar" aria-label="Добавить «Интерстеллар» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="inception" data-title="Начало" data-genre="Фантастика, Триллер" data-year="2010" data-rating="8.8" data-type="Фильм">
+  <a class="poster-link" href="movie.html?id=inception">
+    <img src="img/inception.jpg" alt="Постер: Начало" loading="lazy">
+    <span class="poster-rating">★ 8.8</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Фантастика · 2010</p>
+    <h3><a href="movie.html?id=inception">Начало</a></h3>
+    <p class="muted">Фильм · 2 ч 28 мин</p>
+    <button class="save-button" type="button" data-save="inception" aria-label="Добавить «Начало» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="blade2049" data-title="Бегущий по лезвию 2049" data-genre="Фантастика, Драма, Триллер" data-year="2017" data-rating="8.0" data-type="Фильм">
+  <a class="poster-link" href="movie.html?id=blade2049">
+    <img src="img/blade2049.jpg" alt="Постер: Бегущий по лезвию 2049" loading="lazy">
+    <span class="poster-rating">★ 8.0</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Фантастика · 2017</p>
+    <h3><a href="movie.html?id=blade2049">Бегущий по лезвию 2049</a></h3>
+    <p class="muted">Фильм · 2 ч 44 мин</p>
+    <button class="save-button" type="button" data-save="blade2049" aria-label="Добавить «Бегущий по лезвию 2049» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="severance" data-title="Разделение" data-genre="Фантастика, Триллер, Драма" data-year="2022" data-rating="8.7" data-type="Сериал">
+  <a class="poster-link" href="movie.html?id=severance">
+    <img src="img/severance.jpg" alt="Постер: Разделение" loading="lazy">
+    <span class="poster-rating">★ 8.7</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Фантастика · 2022</p>
+    <h3><a href="movie.html?id=severance">Разделение</a></h3>
+    <p class="muted">Сериал · 2 сезона</p>
+    <button class="save-button" type="button" data-save="severance" aria-label="Добавить «Разделение» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="slowhorses" data-title="Медленные лошади" data-genre="Драма, Триллер, Детектив" data-year="2022" data-rating="8.2" data-type="Сериал">
+  <a class="poster-link" href="movie.html?id=slowhorses">
+    <img src="img/slowhorses.jpg" alt="Постер: Медленные лошади" loading="lazy">
+    <span class="poster-rating">★ 8.2</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Драма · 2022</p>
+    <h3><a href="movie.html?id=slowhorses">Медленные лошади</a></h3>
+    <p class="muted">Сериал · 4 сезона</p>
+    <button class="save-button" type="button" data-save="slowhorses" aria-label="Добавить «Медленные лошади» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="succession" data-title="Наследники" data-genre="Драма, Криминал" data-year="2018" data-rating="8.9" data-type="Сериал">
+  <a class="poster-link" href="movie.html?id=succession">
+    <img src="img/succession.jpg" alt="Постер: Наследники" loading="lazy">
+    <span class="poster-rating">★ 8.9</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Драма · 2018</p>
+    <h3><a href="movie.html?id=succession">Наследники</a></h3>
+    <p class="muted">Сериал · 4 сезона</p>
+    <button class="save-button" type="button" data-save="succession" aria-label="Добавить «Наследники» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="blackmirror" data-title="Чёрное зеркало" data-genre="Триллер, Фантастика, Драма" data-year="2011" data-rating="8.8" data-type="Сериал">
+  <a class="poster-link" href="movie.html?id=blackmirror">
+    <img src="img/blackmirror.jpg" alt="Постер: Чёрное зеркало" loading="lazy">
+    <span class="poster-rating">★ 8.8</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Триллер · 2011</p>
+    <h3><a href="movie.html?id=blackmirror">Чёрное зеркало</a></h3>
+    <p class="muted">Сериал · 7 сезонов</p>
+    <button class="save-button" type="button" data-save="blackmirror" aria-label="Добавить «Чёрное зеркало» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="breakingbad" data-title="Во все тяжкие" data-genre="Драма, Криминал, Триллер" data-year="2008" data-rating="9.5" data-type="Сериал">
+  <a class="poster-link" href="movie.html?id=breakingbad">
+    <img src="img/breakingbad.jpg" alt="Постер: Во все тяжкие" loading="lazy">
+    <span class="poster-rating">★ 9.5</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Драма · 2008</p>
+    <h3><a href="movie.html?id=breakingbad">Во все тяжкие</a></h3>
+    <p class="muted">Сериал · 5 сезонов</p>
+    <button class="save-button" type="button" data-save="breakingbad" aria-label="Добавить «Во все тяжкие» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+<article class="movie-card" data-movie-id="tedlasso" data-title="Тед Лассо" data-genre="Комедия, Спорт" data-year="2020" data-rating="8.8" data-type="Сериал">
+  <a class="poster-link" href="movie.html?id=tedlasso">
+    <img src="img/tedlasso.jpg" alt="Постер: Тед Лассо" loading="lazy">
+    <span class="poster-rating">★ 8.8</span>
+  </a>
+  <div class="movie-card-info">
+    <p class="eyebrow">Комедия · 2020</p>
+    <h3><a href="movie.html?id=tedlasso">Тед Лассо</a></h3>
+    <p class="muted">Сериал · 3 сезона</p>
+    <button class="save-button" type="button" data-save="tedlasso" aria-label="Добавить «Тед Лассо» в список Посмотреть позже">＋ В мой список</button>
+  </div>
+</article>
+</div><p id="empty-state" class="empty-state" hidden>Ничего не найдено. Попробуй изменить фильтры.</p></div></section></main><footer class="site-footer"><div class="footer-inner">
+  <div class="footer-top">
+    <div class="footer-social">
+      <a class="social-link" href="https://www.youtube.com/watch?v=AeJTnaK0WiA" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.16 18.4c-6.16 0-9.67-4.22-9.82-11.24h3.09c.1 5.15 2.37 7.33 4.18 7.78V7.16h2.91v4.44c1.79-.19 3.66-2.22 4.29-4.44h2.91c-.49 2.74-2.52 4.77-3.96 5.6 1.44.68 3.75 2.45 4.63 5.64h-3.2c-.69-2.13-2.4-3.78-4.67-4v4h-.36Z"/></svg></a>
+      <a class="social-link" href="https://www.youtube.com/watch?v=AeJTnaK0WiA" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53 2h3.02c.13 1.05.53 2.03 1.2 2.83a5.53 5.53 0 0 0 2.6 1.62v3.05a9.06 9.06 0 0 1-3.8-1.06v5.96a6.02 6.02 0 1 1-6.02-6.02c.29 0 .57.02.85.06v3.11a3.02 3.02 0 1 0 2.15 2.85V2Z"/></svg></a>
+      <a class="social-link" href="https://www.youtube.com/watch?v=AeJTnaK0WiA" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 4.2 2.5 11.5c-1 .4-.99.96-.18 1.21l4.68 1.46 1.8 5.51c.22.6.11.84.75.84.5 0 .72-.23 1-.5l2.37-2.3 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.07c.32-1.3-.5-1.89-1.4-1.46Zm-2.6 3.3-8.28 7.47-.32 3.4-1.45-4.47 9.53-6.9c.43-.27.83-.12.52.5Z"/></svg></a>
+      <a class="social-link" href="https://www.youtube.com/watch?v=AeJTnaK0WiA" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.77 2 12 2 12s0 3.23.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.23 22 12 22 12s0-3.23-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z"/></svg></a>
+      <a class="social-link" href="https://www.youtube.com/watch?v=AeJTnaK0WiA" target="_blank" rel="noopener" aria-label="RUTUBE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9.4c2.4 0 4.4 1.9 4.4 4.3 0 1.8-1.1 3.3-2.7 4l3.1 3.7h-3.3l-2.9-3.4H6.2V18H3V6Zm3.2 2.6v3.4h5.9c1 0 1.8-.8 1.8-1.7 0-1-.8-1.7-1.8-1.7H6.2Z"/><circle cx="20" cy="8" r="1.2"/></svg></a>
+    </div>
+    <a class="footer-help" href="contacts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-4.3 3.2c-.6.5-1.7.1-1.7-.8V6a2 2 0 0 1 1-2Z"/></svg>Нужна помощь?</a>
+  </div>
+  <nav class="footer-columns" aria-label="Навигация в подвале">
+    <div class="footer-column"><h2>Mobie</h2><ul><li><a href="index.html">Главная</a></li><li><a href="catalog.html">Каталог</a></li><li><a href="watchlist.html">Посмотреть позже</a></li><li><a href="contacts.html">Контакты</a></li></ul></div>
+    
+    <div class="footer-column"><h2>Другое</h2><ul><li><a href="catalog.html">Фильмы</a></li><li><a href="catalog.html">Сериалы</a></li><li><a href="catalog.html">Поиск по каталогу</a></li><li><a href="watchlist.html">Мой список</a></li></ul></div>
+  </nav>
+  <p class="footer-copy">© 2026 Mobie. Учебный проект</p>
+</div></footer>
+<script src="js/api.js"></script><script src="js/app.js"></script></body></html>

@@ -1,0 +1,5 @@
+INFO:     Started server process [8820]
+INFO:     Waiting for application startup.
+MOBIE_APP_SECRET не задан — сгенерировано временное значение. Для продакшена задайте секрет в .env.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8012 (Press CTRL+C to quit)

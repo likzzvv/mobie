@@ -1,0 +1,26 @@
+# Не копируем в образ то, что не нужно приложению
+.git
+.gitignore
+.env
+*.db
+*.sqlite3
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+caddy_data/
+caddy_config/
+README.txt
+TZ.md
+
+# Файлы локальной проверки и конфигурации для других площадок
+https_check.py
+render.yaml
+srv*.txt
+ps*.txt
+curl_*.txt
+rt_*.txt
+*_out.txt
+*_err.txt
+*_pid.txt

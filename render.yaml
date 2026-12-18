@@ -1,0 +1,47 @@
+# Blueprint для деплоя Mobie на Render (https://render.com/docs/blueprint-spec).
+#
+# Зачем: FastAPI — это Python-процесс, статический хостинг его не запустит.
+# Render умеет собирать Docker-образ, поэтому используем уже готовый Dockerfile.
+#
+# Как развернуть:
+#   1. Запушьте проект в GitHub;
+#   2. Render → New → Blueprint → выберите репозиторий (Render найдёт render.yaml);
+#   3. Render сам соберёт образ, выдаст домен вида https://mobie-xxxx.onrender.com
+#      и бесплатный HTTPS-сертификат;
+#   4. После первого деплоя скопируйте URL и при желании впишите его в README
+#      (переменная MOBIE_PUBLIC_URL подставляется из Render автоматически).
+
+services:
+  - type: web
+    name: mobie
+    runtime: docker            # собираем по Dockerfile из корня репозитория
+    dockerfilePath: ./Dockerfile
+    plan: starter              # persistent disk доступен на платных планах
+    region: frankfurt          # ближайший к РФ регион; можно заменить
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Render сам передаёт в контейнер свою переменную PORT — run.py её читает,
+      # поэтому здесь порт не фиксируем (MOBIE_PORT остаётся лишь запасным).
+      - key: MOBIE_HOST
+        value: 0.0.0.0
+      - key: MOBIE_RELOAD
+        value: "0"
+      # База данных на постоянном диске, иначе SQLite потеряется при рестарте.
+      - key: MOBIE_DB_PATH
+        value: /data/mobie.db
+      - key: MOBIE_TOKEN_TTL_HOURS
+        value: "24"
+      # Секрет генерируется Render'ом один раз и сохраняется в настройках сервиса.
+      - key: MOBIE_APP_SECRET
+        generateValue: true
+      # Публичный адрес подставится из фактического URL сервиса.
+      - key: MOBIE_PUBLIC_URL
+        fromService:
+          type: web
+          name: mobie
+          envVarKey: RENDER_EXTERNAL_URL
+    disk:
+      name: mobie-data
+      mountPath: /data         # сюда Dockerfile уже создаёт папку
+      sizeGB: 1
