@@ -1,6 +1,0 @@
-INFO:     127.0.0.1:59925 - "POST /api/register HTTP/1.1" 201 Created
-INFO:     127.0.0.1:59925 - "POST /api/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59925 - "POST /api/login HTTP/1.1" 401 Unauthorized
-INFO:     127.0.0.1:59930 - "POST /api/register HTTP/1.1" 201 Created
-INFO:     127.0.0.1:59930 - "POST /api/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59930 - "POST /api/login HTTP/1.1" 401 Unauthorized
