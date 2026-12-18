@@ -40,7 +40,8 @@ Mobie — адаптивный каталог фильмов и сериалов
 
 ## Запуск
 
-### Вариант 0 — Docker + HTTPS (ПР 4, рекомендуемый)
+Проект запускается через Docker Compose: контейнер `web` (FastAPI + SQLite) и
+контейнер `caddy`, который терминирует HTTPS и проксирует запросы к `web`.
 
 ```bash
 # 1. Настройки окружения
@@ -76,60 +77,15 @@ docker compose down
 `pip install -r requirements.txt`, затем `python run.py` (за `MOBIE_HOST=0.0.0.0`)
 и настроить HTTPS любым обратным прокси (Caddy/Nginx + certbot).
 
-### Вариант 0.1 — Render (облако, HTTPS из коробки)
+Разработка без Docker: `pip install -r requirements.txt`, затем `python run.py`
+(`http://127.0.0.1:8000/`). База `mobie.db` создаётся при первом запуске, каталог
+наполняется 15 записями; страница `account.html` — вход и регистрация.
 
-FastAPI — это Python-процесс, поэтому статический хостинг (GitHub Pages, Netlify
-drop) приложение не запустит: нужна площадка, которая умеет собирать контейнер.
-Для этого в репозитории есть `render.yaml` (Blueprint): Render собирает образ по
-уже готовому `Dockerfile`, выдаёт домен вида `https://<сервис>.onrender.com` и
-бесплатный HTTPS-сертификат.
-
-Порядок развёртывания:
-
-1. Render → New → Blueprint → выбрать репозиторий `likzzvv/mobie` (Render найдёт
-   `render.yaml`).
-2. Render собирает образ и разворачивает сервис; проверка живости идёт по
-   `/api/health`.
-3. Полученный адрес сервиса появляется в панели Render и подставляется в
-   `MOBIE_PUBLIC_URL` автоматически.
-
-| Что задаёт `render.yaml` | Значение |
-|---|---|
-| `runtime` | `docker` — сборка по `Dockerfile` из корня репозитория |
-| `plan` / `region` | `starter` / `frankfurt` |
-| `healthCheckPath` | `/api/health` |
-| `MOBIE_HOST` / `MOBIE_RELOAD` | `0.0.0.0` / `0` |
-| `MOBIE_DB_PATH` | `/data/mobie.db` (на постоянном диске) |
-| `MOBIE_APP_SECRET` | `generateValue: true` — Render генерирует секрет сам |
-| `MOBIE_PUBLIC_URL` | подставляется из `RENDER_EXTERNAL_URL` |
-| `disk` | `mobie-data`, `/data`, 1 GB — иначе SQLite потеряется при рестарте |
-
-> **Порт.** Render передаёт свой порт в переменной `PORT` и менять его нельзя,
-> поэтому `server/config.py` читает `PORT` с приоритетом над `MOBIE_PORT`
-> (`PORT` → `MOBIE_PORT` → `8000`). Локально и в Docker-сборке ничего не меняется.
-
-> **Диск.** Постоянный диск доступен на платных планах (`plan: starter`).
-> На бесплатном тарифе файловая система эфемерная — база будет сбрасываться при
-> каждом рестарте; для сдачи ПР это допустимо, но лучше взять `starter`.
-
-### Вариант 1 — с сервером на своей машине (ПР 3: аккаунты и база данных)
-1. Из корня проекта установите зависимости:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Запустите сервер:
-   ```bash
-   python run.py
-   ```
-   (эквивалент: `python -m uvicorn server.main:app --reload`)
-3. Откройте `http://127.0.0.1:8000/`. База `mobie.db` создастся автоматически при первом запуске, каталог наполнится 15 записями.
-4. Страница `account.html` — вход и регистрация. После входа список «Посмотреть позже» хранится в базе на сервере.
-
-### Вариант 2 — без сервера (только ПР 1–2)
-1. Откройте `index.html` в браузере (лучше через `python -m http.server 8000`).
-2. Каталог и список работают на локальных данных и `localStorage`; регистрация и вход недоступны.
-
-Внешняя погода требует подключения к интернету.
+Публичный адрес: для своего домена задайте `MOBIE_DOMAIN` (A-запись → IP сервера) и
+`MOBIE_PUBLIC_URL`, для Render в репозитории есть `render.yaml` (Blueprint:
+`runtime: docker`, health-check `/api/health`, диск `mobie-data` на `/data`, секрет
+через `generateValue`). Render передаёт порт в `PORT`, поэтому `server/config.py`
+читает `PORT` раньше `MOBIE_PORT`.
 
 ## Серверная часть (ПР 3)
 
